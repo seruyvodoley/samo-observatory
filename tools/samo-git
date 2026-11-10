@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+KEY="$ROOT/.private/ssh/github"
+KNOWN="$ROOT/.private/ssh/known_hosts"
+export GIT_SSH_COMMAND="ssh -F /dev/null -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$KNOWN -i $KEY"
+exec git -c remote.origin.url=git@github.com:seruyvodoley/samo-observatory.git "$@"
