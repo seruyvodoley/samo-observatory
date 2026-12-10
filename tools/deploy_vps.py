@@ -9,9 +9,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# The deployment identity has normal SSH access. Publish only to the static
-# origin directory; the live scientific data subdirectory is excluded below.
-DEST = "/srv/samo/site/"
+# The restricted rrsync command exposes /srv/samo/site as its virtual root.
+# Use that root rather than repeating the server-side path inside the jail.
+DEST = "/"
 
 
 def run(*args: str) -> None:
